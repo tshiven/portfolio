@@ -36,7 +36,8 @@ if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t
   --ch2:#39C6E0;
   --alert:#FF6B86;
   --maxw:1120px;
-  --display:"Archivo","Arial Narrow",Helvetica,sans-serif;
+  --display:"IBM Plex Sans","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --diagram:"Archivo","Arial Narrow",Helvetica,sans-serif;
   --body:"IBM Plex Sans","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --mono:"IBM Plex Mono","SF Mono",Menlo,Consolas,monospace;
 }
@@ -76,19 +77,23 @@ a:focus-visible{outline:2px solid var(--ch2);outline-offset:3px;border-radius:2p
 /* ---------- masthead ---------- */
 .mast{padding:56px 0 0}
 .name{
-  font-family:var(--display);font-weight:800;font-stretch:125%;
-  font-variation-settings:"wdth" 125;
-  font-size:clamp(40px,8.4vw,108px);line-height:.9;letter-spacing:-.02em;
+  font-family:var(--body);font-weight:500;font-stretch:normal;
+  font-size:clamp(36px,6vw,68px);line-height:1.1;letter-spacing:-.035em;
   margin:0;
 }
-.name .trace{display:block;height:4px;margin-top:18px;background:
-  linear-gradient(90deg,var(--ch1) 0 38%,transparent 38% 40%,var(--ch2) 40% 62%,transparent 62%)}
+.name .trace{display:block;width:220px;max-width:100%;height:3px;margin-top:18px;background:
+  linear-gradient(90deg,var(--ch1) 0 58%,transparent 58% 63%,var(--ch2) 63% 100%)}
 .idline{
-  display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 30px;
-  margin-top:18px;font-size:15px;color:var(--muted);
+  display:flex;flex-direction:column;align-items:flex-start;gap:14px;
+  margin-top:20px;font-size:15px;color:var(--muted);
 }
-.idline .who{font-family:var(--display);font-stretch:100%;font-weight:600;font-size:clamp(17px,2.1vw,21px);color:var(--ink)}
-.idline .who em{font-style:normal;color:var(--muted);font-weight:500}
+.idline .who{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px;
+  font-family:var(--body);font-weight:400;font-size:clamp(16px,1.8vw,19px);
+  color:var(--muted);line-height:1.5;
+}
+.idline .who strong{font-weight:600;color:var(--ink)}
+.idline .who > span{white-space:nowrap}
 .contact{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
 .contact a{border-bottom-color:var(--rule);color:var(--muted)}
 .contact a:hover{color:var(--ch1);border-bottom-color:var(--ch1)}
@@ -101,13 +106,13 @@ a:focus-visible{outline:2px solid var(--ch2);outline-offset:3px;border-radius:2p
 }
 .subnav .wrap{display:flex;flex-wrap:wrap;gap:2px 28px;padding-top:11px;padding-bottom:11px}
 .subnav a{
-  font-family:var(--display);font-weight:600;font-size:15px;color:var(--muted);
+  font-family:var(--display);font-weight:500;font-size:15px;color:var(--muted);
   border-bottom:2px solid transparent;padding-bottom:2px;
 }
 .subnav a:hover,.subnav a.on{color:var(--ink);border-bottom-color:var(--ch1)}
 .theme-btn{
   margin-left:auto;display:inline-flex;align-items:center;gap:8px;cursor:pointer;
-  font-family:var(--display);font-weight:600;font-size:14px;color:var(--ink);
+  font-family:var(--display);font-weight:500;font-size:14px;color:var(--ink);
   background:var(--bezel-2);border:1px solid var(--rule);border-radius:999px;padding:3px 12px 3px 4px;
 }
 .theme-btn:hover{border-color:var(--ch1)}
@@ -123,9 +128,8 @@ a:focus-visible{outline:2px solid var(--ch2);outline-offset:3px;border-radius:2p
 .hero{display:grid;grid-template-columns:5fr 7fr;gap:44px;align-items:center;padding:56px 0 18px}
 @media (max-width:900px){.hero{grid-template-columns:1fr;gap:30px}}
 .thesis{
-  font-family:var(--display);font-weight:700;font-stretch:88%;
-  font-variation-settings:"wdth" 88;
-  font-size:clamp(28px,3.6vw,42px);line-height:1.06;letter-spacing:-.01em;margin:0 0 18px;
+  font-family:var(--display);font-weight:500;
+  font-size:clamp(25px,3vw,34px);line-height:1.2;letter-spacing:-.02em;margin:0 0 18px;
 }
 .thesis-sub{color:var(--muted);margin:0 0 22px;max-width:52ch}
 .looking{
@@ -162,9 +166,8 @@ a:focus-visible{outline:2px solid var(--ch2);outline-offset:3px;border-radius:2p
 section{padding:72px 0 0;scroll-margin-top:56px}
 .sec-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--ink)}
 .sec-head h2{
-  font-family:var(--display);font-weight:800;font-stretch:112%;
-  font-variation-settings:"wdth" 112;
-  font-size:clamp(28px,3.8vw,42px);margin:0;line-height:1;letter-spacing:-.015em;
+  font-family:var(--display);font-weight:500;
+  font-size:clamp(25px,3vw,33px);margin:0;line-height:1.2;letter-spacing:-.02em;
 }
 .sec-head span{font-size:14px;color:var(--muted)}
 
@@ -175,9 +178,8 @@ section{padding:72px 0 0;scroll-margin-top:56px}
 .meta .live{display:inline-flex;align-items:center;gap:7px;color:var(--ch2);margin-top:8px;font-size:13px}
 .meta .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ch2);box-shadow:0 0 0 3px rgba(57,198,224,.2)}
 .item h3{
-  font-family:var(--display);font-weight:700;font-stretch:95%;
-  font-variation-settings:"wdth" 95;
-  font-size:clamp(23px,2.9vw,30px);margin:0 0 6px;line-height:1.1;
+  font-family:var(--display);font-weight:500;
+  font-size:clamp(21px,2.4vw,26px);margin:0 0 6px;line-height:1.25;letter-spacing:-.01em;
 }
 .oneline{margin:0 0 14px;color:var(--muted);max-width:66ch}
 .stack{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
@@ -201,8 +203,8 @@ ul li::before{content:"";position:absolute;left:0;top:.68em;width:8px;height:2px
 @media (max-width:720px){.feature{padding:24px 20px}}
 .feature .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;align-items:baseline}
 .feature h3{
-  font-family:var(--display);font-weight:800;font-stretch:110%;font-variation-settings:"wdth" 110;
-  font-size:clamp(30px,4.4vw,50px);margin:0;line-height:1;letter-spacing:-.015em;
+  font-family:var(--display);font-weight:500;
+  font-size:clamp(28px,3.5vw,38px);margin:0;line-height:1.15;letter-spacing:-.025em;
 }
 .feature .dates{color:var(--muted);font-size:14px}
 .feature .oneline{font-size:17.5px;color:var(--ink);margin:12px 0 18px;max-width:62ch}
@@ -218,9 +220,9 @@ figure.diagram figcaption{font-size:13px;color:var(--muted);margin-top:12px;max-
 .ah-f{fill:var(--wire)}.ahc-f{fill:var(--ch2)}
 .blk-hw{fill:var(--hw-fill);stroke:var(--ch1);stroke-width:1.6}
 .fabric{fill:none;stroke:var(--ch1);stroke-width:1.2;stroke-dasharray:3 5}
-.blk-t{font-family:var(--display);font-weight:700;font-size:17px;fill:var(--ink)}
+.blk-t{font-family:var(--diagram);font-weight:700;font-size:17px;fill:var(--ink)}
 .blk-s{font-family:var(--body);font-size:12px;fill:var(--muted)}
-.lbl{font-family:var(--display);font-weight:600;font-size:14px;fill:var(--ch1)}
+.lbl{font-family:var(--diagram);font-weight:600;font-size:14px;fill:var(--ch1)}
 .lbl-2{fill:var(--ch2)}
 .bus{font-family:var(--mono);font-size:11.5px;fill:var(--ch2)}
 .wire{stroke:var(--wire);stroke-width:1.5;fill:none}
@@ -234,7 +236,7 @@ figure.diagram figcaption{font-size:13px;color:var(--muted);margin-top:12px;max-
 @media (max-width:520px){.phases{grid-template-columns:1fr}}
 .phases li{padding:12px 12px 12px 0;margin:0;border-top:3px solid var(--rule);font-size:13px;color:var(--muted);line-height:1.45}
 .phases li::before{display:none}
-.phases b{display:block;font-family:var(--display);font-weight:700;font-size:16px;color:var(--ink);margin-bottom:3px}
+.phases b{display:block;font-family:var(--display);font-weight:600;font-size:16px;color:var(--ink);margin-bottom:3px}
 .phases i{display:block;font-style:normal;font-family:var(--mono);font-size:11px;margin-top:8px}
 .phases .done{border-top-color:var(--ch2)}
 .phases .done i{color:var(--ch2)}
@@ -257,14 +259,14 @@ figure.vid video{width:100%;height:auto;background:#000}
 .courses li::before{display:none}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0 40px;padding-top:22px}
 .fcol{padding-bottom:24px}
-.fcol h4{font-family:var(--display);font-weight:700;font-size:18px;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.fcol h4{font-family:var(--display);font-weight:600;font-size:18px;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
 .fcol p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.65}
-h3.subhead{font-family:var(--display);font-weight:700;font-size:20px;margin:30px 0 0}
+h3.subhead{font-family:var(--display);font-weight:600;font-size:20px;margin:30px 0 0}
 
 /* ---------- contact ---------- */
 .contact-block{max-width:56ch;padding:26px 0 48px}
 .contact-block p{color:var(--muted);margin:0 0 26px}
-.clist{display:flex;flex-direction:column;gap:14px;font-family:var(--display);font-weight:700;font-size:20px}
+.clist{display:flex;flex-direction:column;gap:14px;font-family:var(--display);font-weight:600;font-size:20px}
 .clist a{border-bottom-color:var(--rule);align-self:flex-start}
 .clist small{display:block;font-family:var(--body);font-weight:400;font-size:12.5px;color:var(--muted);margin-top:1px}
 
@@ -287,7 +289,12 @@ footer a{color:var(--muted);border-bottom-color:var(--rule)}
   <div class="wrap">
     <h1 class="name">Shiven Tiwari<span class="trace" aria-hidden="true"></span></h1>
     <div class="idline">
-      <span class="who">Electrical Engineering, UCLA <em>/ B.S. 2028 / GPA 3.81 / Dean's Scholar List</em></span>
+      <div class="who">
+        <strong>Electrical Engineering, UCLA</strong>
+        <span>B.S. 2028</span>
+        <span>GPA 3.81</span>
+        <span>Dean's Scholar List</span>
+      </div>
       <span class="contact">
         <span>Los Angeles, CA</span>
         <a href="mailto:shiven07.t@gmail.com">shiven07.t@gmail.com</a>
@@ -313,7 +320,7 @@ footer a{color:var(--muted);border-bottom-color:var(--rule)}
 
   <div class="hero">
     <div>
-      <p class="thesis">I build close to the hardware, and I do not trust it until it is measured.</p>
+      <p class="thesis">I build embedded and hardware systems with an emphasis on real-world performance and validation.</p>
       <p class="thesis-sub">Electrical engineering major at UCLA, working where signals meet silicon: FPGA signal processing, embedded control, and connected-vehicle systems at UCLA's Mobility Lab. I care most about the part after something works once: proving it still works on real data, and being precise about what has not been proven yet.</p>
       <p class="looking"><b>Looking for summer 2027</b> internships and research in FPGA and digital design, embedded systems, GNC, and autonomy.</p>
     </div>
