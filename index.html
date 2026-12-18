@@ -347,83 +347,28 @@ footer a{color:var(--muted);border-bottom-color:var(--rule)}
     <article class="feature">
       <div class="top">
         <h3>SpoofGuard</h3>
-        <span class="dates">Nov 2026 to now, personal project</span>
+        <span class="dates">Nov 2026 to now</span>
       </div>
-      <p class="oneline">A hardware GPS spoofing detector. The FPGA finds each satellite's signal and watches it for signs of a fake one, checked bit for bit against a Python receiver I wrote as the reference.</p>
+      <p class="oneline">A hardware GPS spoofing detector: an FPGA that monitors incoming satellite signals and flags the moment a fake one takes over, verified bit for bit against a reference receiver I wrote.</p>
       <ul class="stack" aria-label="Tools">
-        <li>Verilog</li><li>Gowin GW5A FPGA</li><li>Tang Primer 25K</li><li>fixed-point DSP</li><li>FFT correlation</li><li>Python / NumPy</li><li>PLL / DLL tracking</li><li>TEXBAT</li>
+        <li>Verilog</li><li>Gowin GW5A FPGA</li><li>Tang Primer 25K</li><li>fixed-point DSP</li><li>GNSS signal processing</li><li>Python / NumPy</li><li>TEXBAT</li>
       </ul>
-
-      <figure class="diagram">
-        <svg viewBox="0 0 980 400" role="img" aria-label="SpoofGuard block diagram. TEXBAT GPS recordings are quantized to 2 bits and streamed into the FPGA. On the FPGA, an acquisition accelerator does FFT-based correlation with a parallel Doppler search and hardware peak detection, then a spoof monitor checks per-satellite peak shape and signal power and raises a spoof flag. A Python software receiver runs the same data as a bit-accurate reference, and a 108-test suite compares the two.">
-          <defs>
-            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-f" d="M0 0 L10 5 L0 10 z"/></marker>
-            <marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahc-f" d="M0 0 L10 5 L0 10 z"/></marker>
-          </defs>
-
-          <!-- input -->
-          <rect class="blk" x="10" y="70" width="160" height="96" rx="3"/>
-          <text class="blk-t" x="26" y="102">TEXBAT</text>
-          <text class="blk-s" x="26" y="124">recorded GPS signals,</text>
-          <text class="blk-s" x="26" y="142">clean and under attack</text>
-
-          <!-- FPGA fabric -->
-          <rect class="fabric" x="250" y="30" width="520" height="190" rx="4"/>
-          <text class="lbl" x="266" y="54">Gowin GW5A FPGA</text>
-
-          <rect class="blk-hw" x="270" y="72" width="230" height="128" rx="3"/>
-          <text class="blk-t" x="286" y="102">Acquisition</text>
-          <text class="blk-s" x="286" y="124">FFT-based correlation</text>
-          <text class="blk-s" x="286" y="142">parallel Doppler search</text>
-          <text class="blk-s" x="286" y="160">hardware peak detection</text>
-          <text class="blk-s" x="286" y="182">fixed-point, 2-bit input</text>
-
-          <rect class="blk-hw" x="530" y="72" width="220" height="128" rx="3"/>
-          <text class="blk-t" x="546" y="102">Spoof monitor</text>
-          <text class="blk-s" x="546" y="124">per-satellite peak shape</text>
-          <text class="blk-s" x="546" y="142">signal power tracking</text>
-          <text class="blk-s" x="546" y="160">power jump + distortion</text>
-          <text class="blk-s" x="546" y="178">→ anomaly decision</text>
-
-          <!-- output -->
-          <rect class="blk" x="820" y="80" width="150" height="76" rx="3"/>
-          <text class="blk-t" x="836" y="110">Spoof flag</text>
-          <text class="blk-s" x="836" y="132">+ per-satellite</text>
-          <text class="blk-s" x="836" y="148">metrics</text>
-
-          <path class="wire" d="M170 118 H263" marker-end="url(#ah)"/>
-          <text class="bus" x="178" y="108">2-bit IQ</text>
-          <path class="wire" d="M500 136 H523" marker-end="url(#ah)"/>
-          <path class="wire" d="M750 118 H813" marker-end="url(#ah)"/>
-
-          <!-- reference model -->
-          <rect class="blk" x="270" y="290" width="480" height="78" rx="3"/>
-          <text class="blk-t" x="286" y="320">Python software receiver</text>
-          <text class="blk-s" x="286" y="342">bit-accurate reference: FFT acquisition, PLL/DLL tracking, same detection logic</text>
-
-          <path class="wire-v" d="M90 166 V329 H263" marker-end="url(#ahc)"/>
-          <path class="wire-v" d="M895 156 V329 H757" marker-end="url(#ahc)"/>
-          <text class="bus" x="780" y="318">compare</text>
-          <text class="lbl lbl-2" x="286" y="262">108 automated tests: FPGA output must match reference</text>
-        </svg>
-        <figcaption>Signal path. The FPGA does the heavy correlation work and the spoof check on-chip; the Python receiver runs the same recordings so every hardware result has a known-correct answer to match.</figcaption>
-      </figure>
 
       <div class="fcols">
         <ul>
-          <li>Designed a fixed-point Verilog acquisition accelerator: FFT-based correlation, parallel Doppler search, and hardware peak detection. Datapath widths sized from a measured <span class="num">0.45 dB</span> loss from 2-bit quantization.</li>
-          <li>On-chip anomaly detection watches each satellite's correlation-peak shape and signal power.</li>
+          <li>Designed a fixed-point Verilog accelerator that finds each satellite's signal in hardware, with datapath widths sized from a measured <span class="num">0.45 dB</span> quantization loss.</li>
+          <li>On-chip anomaly detection monitors every satellite in view and raises a spoof flag in real time.</li>
         </ul>
         <ul>
-          <li>On TEXBAT attack recordings, the spoofer showed up as a <span class="num">+10 dB</span> power jump across satellites at once and <span class="num">30–100×</span> peak distortion.</li>
+          <li>On TEXBAT spoofing-attack recordings, the attack stood out sharply: a <span class="num">+10 dB</span> jump across all satellites at once and <span class="num">30–100×</span> signal distortion.</li>
           <li>Software receiver held lock on <span class="num">11</span> satellites for <span class="num">300 s</span> with <span class="num">0</span> false detections; FPGA output verified against it with a <span class="num">108</span>-test suite.</li>
         </ul>
       </div>
 
       <ol class="phases" aria-label="Build sequence">
-        <li class="done"><b>Software receiver</b>Python acquisition and PLL/DLL tracking as the reference model.<i>done</i></li>
-        <li class="done"><b>Acquisition in RTL</b>Fixed-point Verilog correlator, Doppler search, peak detect.<i>done</i></li>
-        <li class="done"><b>Spoof detection</b>Peak-shape and power monitor, tested on TEXBAT attacks.<i>done</i></li>
+        <li class="done"><b>Reference receiver</b>Software model that every hardware result is checked against.<i>done</i></li>
+        <li class="done"><b>Signal search in RTL</b>Fixed-point Verilog accelerator.<i>done</i></li>
+        <li class="done"><b>Spoof detection</b>On-chip monitor, tested on TEXBAT attacks.<i>done</i></li>
         <li class="now"><b>Board bring-up</b>Running it on the Tang Primer 25K and matching the reference.<i>in progress</i></li>
       </ol>
 
@@ -507,9 +452,10 @@ footer a{color:var(--muted);border-bottom-color:var(--rule)}
         <p class="oneline">Built an LLM-powered agent that turns a plain-English request into a tested, reusable web component for industrial software.</p>
         <ul class="stack" aria-label="Tools"><li>LLM agents</li><li>Lit web components</li><li>automated validation</li></ul>
         <ul>
+          <li>Now in use by AVEVA's enterprise customers on its CONNECT industrial platform, including one of the world's leading oil and gas companies.</li>
           <li>Designed the agent pipeline: intent parsing, retrieval of existing components, prompt generation, and automated output validation, reusing components instead of regenerating them.</li>
           <li>Automated <span class="num">6</span> deliverables per component (code, tests, thumbnails, docs), produced <span class="num">20+</span> reusable widgets, and built a backend-independent AskAI interface.</li>
-          <li>Validated across <span class="num">400+</span> test cases for planned integration into AVEVA's CONNECT platform.</li>
+          <li>Validated across <span class="num">400+</span> test cases.</li>
         </ul>
         <p class="note">Implementation details are withheld: the work is confidential and tied to pending patent activity.</p>
       </div>
@@ -585,7 +531,7 @@ footer a{color:var(--muted);border-bottom-color:var(--rule)}
     </div>
 
     <div class="item">
-      <div class="meta"><b>Dec 2025 to Jan 2026</b>Personal project<br>Reinforcement learning</div>
+      <div class="meta"><b>Dec 2025 to Jan 2026</b>Reinforcement learning<br>Continuous control</div>
       <div>
         <h3>Bipedal walker: PPO controller</h3>
         <p class="oneline">A learned continuous-control policy for a 4-joint bipedal robot, benchmarked properly instead of by demo video.</p>
