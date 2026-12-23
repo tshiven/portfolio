@@ -453,13 +453,13 @@ footer a{color:var(--muted);border-bottom-color:var(--rule)}
       <div class="meta"><b>Nov to Dec 2026</b>Gowin GW5A FPGA<br>Tang Primer 25K</div>
       <div>
         <h3>SpoofGuard: adaptive FPGA GPS spoofing detector</h3>
-        <p class="oneline">A GPS spoofing detector on an FPGA. It watches the shape of every satellite's correlation peak, which a counterfeit signal distorts, and widens its own view from three to seven correlator taps only when something looks wrong. Validated on a physical board replaying real spoofing attacks, with every hardware output bit-exact against a Python reference model.</p>
+        <p class="oneline">A GPS spoofing detector on an FPGA. It watches the shape of every satellite's correlation peak, which a counterfeit signal distorts, and widens its own view from three to seven correlator taps only when something looks wrong. Validated on a physical board replaying recorded spoofing attacks, with every hardware output bit-exact against a Python reference model.</p>
         <ul class="stack" aria-label="Tools"><li>Verilog</li><li>Gowin GW5A FPGA</li><li>fixed-point DSP</li><li>GNSS signal processing</li><li>cocotb</li><li>Python / NumPy</li><li>UART</li><li>TEXBAT</li></ul>
         <ul>
           <li>Built a pipelined seven-tap correlator in Verilog that processes one sample per clock: 32-bit code and carrier NCOs, LFSR-based C/A code generation, and a multiplier-free carrier mixer (<span class="num">12</span> LUTs instead of about <span class="num">184</span>).</li>
           <li>On-chip detector computes peak-shape metrics, a z-test and a CUSUM in pure integer arithmetic with <span class="num">0</span> DSP blocks, and drives an adaptive controller that switches between <span class="num">3</span> and <span class="num">7</span> taps.</li>
           <li>Designed the host-FPGA split and a UART protocol with buffered replay that recovers from lost bytes and lost acknowledgments without ever duplicating or dropping a sample.</li>
-          <li>On the board: <span class="num">676,308</span> correlator outputs with <span class="num">0</span> mismatches against the model, and <span class="num">54,022</span> of <span class="num">54,022</span> tap decisions exactly as predicted. Alarms <span class="num">2&ndash;3 s</span> after the estimated onset of a replayed TEXBAT attack, with <span class="num">34%</span> fewer tap operations than always-seven (<span class="num">46%</span> on held-out clean data).</li>
+          <li>On the board: <span class="num">676,308</span> correlator outputs with <span class="num">0</span> mismatches against the model, and <span class="num">54,022</span> of <span class="num">54,022</span> tap decisions exactly as predicted. Alarms <span class="num">2&ndash;3 s</span> after the estimated onset of a replayed TEXBAT attack, with <span class="num">34%</span> fewer tap operations than always-seven (<span class="num">46%</span> in simulation on held-out clean data).</li>
           <li>In simulation it caught an attack a standard three-tap detector misses. <span class="num">185/185</span> regression tests pass; the design uses <span class="num">27%</span> of the FPGA's logic with an estimated <span class="num">67.6 MHz</span> Fmax against a <span class="num">50 MHz</span> target.</li>
         </ul>
         <p class="note">Board results come from recorded TEXBAT attacks replayed over UART; they show the hardware computes exactly what the model computes, and live GPS reception was outside the project's scope.</p>
@@ -472,13 +472,12 @@ footer a{color:var(--muted);border-bottom-color:var(--rule)}
           <figcaption class="shot-cap">Demo video: the FPGA choosing its own taps and raising alarms during a recorded attack.</figcaption>
         </figure>
         <figure>
-          <img class="shot" src="https://raw.githubusercontent.com/tshiven/SpoofGuard/main/docs/figures/board.jpg" alt="Sipeed Tang Primer 25K FPGA board running SpoofGuard" loading="lazy">
-          <figcaption class="shot-cap">The Tang Primer 25K (Gowin GW5A-LV25) used for every board measurement.</figcaption>
+          <img class="shot" src="https://raw.githubusercontent.com/tshiven/SpoofGuard/main/docs/figures/setup.jpg" alt="Host laptop connected by USB-C to the Tang Primer 25K FPGA board running SpoofGuard" loading="lazy">
+          <figcaption class="shot-cap">The test setup: host laptop and the Tang Primer 25K (Gowin GW5A-LV25) used for every board measurement.</figcaption>
         </figure>
       </div>
         <div class="links">
-          <a href="https://youtu.be/rvJYRA-mBtk">Watch the demo video</a>
-          <a href="https://github.com/tshiven/SpoofGuard/blob/main/docs/technical_report.md">Read the technical report</a>
+          <a href="https://tshiven.github.io/SpoofGuard/">Read the technical article</a>
           <a href="https://github.com/tshiven/SpoofGuard">Source (Verilog, Python)</a>
         </div>
       </div>
